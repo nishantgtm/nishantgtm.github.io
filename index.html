@@ -1,155 +1,939 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nishant Gautam portfolio</title>
-<meta name="claude:search" content="Personal portfolio website of Nishant Gautam, a data science and AI student in Kathmandu. Shows his projects, education, current subjects, tools and contact links. One-page black and gold site with a large portrait; also a resume site or personal homepage.">
-<meta name="description" content="Nishant Gautam, Data Science and AI student at Pokhara University in Kathmandu, Nepal. Projects, studies, tools and contact.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Figtree:wght@400;500;600&family=Herr+Von+Muellerhoff&display=swap">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="author" content="Nishant Gautam">
+<meta name="description" content="Nishant Gautam — Academic and Professional Portfolio, Data Science Student at Pokhara University, Nepal.">
+
+<title>Nishant Gautam | Academic & Professional Portfolio</title>
+
 <style>
-:root{--bg:#0b0a08;--panel:#16130d;--ink:#f6f1e4;--soft:#bdb5a2;--gold:#cf9a45;--line:#3a3220}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.1;margin:0;text-wrap:balance}
-h2{font-size:clamp(38px,4.8vw,56px)}h3{font-size:30px}
-p{margin:0;max-width:62ch}a{color:inherit}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
-.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,20px)}
-.band{padding-block:clamp(56px,8vw,104px)}
-.soft{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--gold);text-decoration:none;font-weight:600}
-.btn:hover{background:var(--gold);color:#0b0a08}
-.btn.main{background:var(--gold);color:#0b0a08}.btn.main:hover{background:#e6c47c}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+:root {
+    --black: #090909;
+    --dark: #11100e;
+    --panel: #171512;
+    --gold: #c6a15b;
+    --light-gold: #e4c98d;
+    --white: #f5f1e8;
+    --muted: #aaa49a;
+    --border: rgba(198,161,91,.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(9,9,9,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+    min-height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--light-gold);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+    radial-gradient(circle at 80% 30%,
+    rgba(198,161,91,.12), transparent 35%),
+    linear-gradient(120deg,#090909,#15120d);
+    border-bottom: 1px solid var(--border);
+}
+
+..hero-content {
+    padding: 110px 0;
+    max-width: 850px;
+}
+
+.profile-photo {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+    margin-bottom: 30px;
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    aspect-ratio: 1 / 1;
+}
+.eyebrow {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(48px,8vw,88px);
+    line-height: 1.12;
+    margin: 28px 0;
+    font-weight: normal;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-description {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    max-width: 620px;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.gold-line {
+    height: 2px;
+    width: 75px;
+    background: var(--gold);
+    margin: 28px 0;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.btn.primary {
+    background: var(--gold);
+    color: #090909;
+}
+
+.btn:hover {
+    background: var(--light-gold);
+    color: #090909;
+    transform: translateY(-3px);
+}
+
+/* SECTIONS */
+
+section {
+    padding: 100px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--gold);
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.section-title {
+    font-size: clamp(32px,5vw,48px);
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.section-description {
+    font-family: Arial, sans-serif;
+    color: var(--muted);
+    max-width: 750px;
+    line-height: 1.9;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+    margin-top: 38px;
+}
+
+.card {
+    background: linear-gradient(145deg,#191714,#100f0d);
+    border: 1px solid var(--border);
+    padding: 30px;
+    transition: .3s;
+}
+
+.card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.card-number {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    color: var(--light-gold);
+    font-size: 21px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.card p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* ACADEMIC PROFILE */
+
+.academic-box {
+    border: 1px solid var(--gold);
+    padding: 40px;
+    margin-top: 35px;
+    background: linear-gradient(135deg,#191714,#0c0b09);
+}
+
+.university {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.academic-box h3 {
+    font-size: 30px;
+    font-weight: normal;
+    margin: 20px 0 10px;
+}
+
+.academic-box p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+/* TIMELINE */
+
+.timeline {
+    margin-top: 35px;
+    border-left: 1px solid var(--gold);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 35px;
+}
+
+.timeline-item:before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    left: -36px;
+    top: 9px;
+}
+
+.timeline-item h3 {
+    color: var(--light-gold);
+    font-weight: normal;
+    font-size: 20px;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 30px;
+}
+
+
+.skills span {
+    display: inline-block;
+    background: #292929;
+    color: #f5f5f5;
+    padding: 12px 20px;
+    border-left: 3px solid var(--gold);
+    border-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin: 6px;
+    transition: 0.3s ease;
+}
+
+
+.skills span:hover {
+    transform: translateY(-3px);
+    background: #333333;
+}
+
+.skills span:hover {
+    transform: translateY(-3px);
+    background: #333333;
+}
+
+/* LINKS */
+
+.social-link {
+    display: inline-block;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: #15120d;
+    border: 1px solid var(--border);
+    padding: 45px;
+    margin-top: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 15px;
+    color: #8c8578;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .nav-inner {
+        padding: 17px 0;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero {
+        min-height: 590px;
+    }
+
+    . {
+        padding: 80px 0;
+    }
+
+    section {
+        padding: 70px 0;
+    }
+
+    .academic-box,
+    .contact-box {
+        padding: 25px;
+    }
+}
+
+.social-links {
+    position: absolute;
+    top: 35px;
+    right: 6%;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 0;
+}
+
+.social-links a {
+    color: var(--gold);
+    font-size: 23px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--white);
+    transform: translateY(-3px);
+}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
-<style>
-nav{position:absolute;inset:0 0 auto;z-index:5}
-nav>div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;padding-inline:max(4vw,20px)}
-nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;text-transform:uppercase;font-size:15px;font-weight:500}
-nav div div{display:flex;gap:clamp(16px,3vw,42px)}
-nav a:hover{color:var(--gold)}
-@media(max-width:760px){nav .opt{display:none}}
-</style>
-<nav><div>
-  <a href="#home">Nishant Gautam</a>
-  <div><a class="opt" href="#about">About</a><a href="#projects">Projects</a><a class="opt" href="#education">Education</a><a href="#contact">Contact</a></div>
-</div></nav>
+<!-- NAVIGATION -->
 
-<style>
-#home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:max(640px,min(100vh,64vw))}
-#home figure{margin:0;position:relative;overflow:hidden;background:#2b2b2b}
-#home img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-#home figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(11,10,8,.72),transparent 30%)}
-#home>div{position:relative;z-index:1;align-self:end;padding:100px max(4vw,20px) 6vh 0}
-#home h1{margin-left:-7vw;color:var(--gold);font-weight:300;font-size:clamp(76px,9.8vw,168px);line-height:.88;text-transform:uppercase}
-#home h1 span{display:block}#home h1 span+span{font-style:italic}
-#home h1~*{margin-left:3vw}
-#home h1+p{font-size:21px;margin-top:28px;margin-bottom:10px}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-@media(max-width:640px){
-#home{grid-template-columns:minmax(0,1fr);min-height:0}
-#home figure{aspect-ratio:1106/1612}
-#home figure::after{background:linear-gradient(to top,var(--bg),transparent 7%)}
-#home>div{padding:0 20px 52px;margin-top:-22px}
-#home h1{margin-left:0;font-size:min(20vw,100px)}#home h1~*{margin-left:0}}
-</style>
-<header id="home">
-  <figure><img src="portrait-dark.jpg" alt="Portrait of Nishant Gautam in a pale green shirt and black tie"></figure>
-  <div>
-    <h1><span>Nishant </span><span>Gautam</span></h1>
-    <p>Data Science and AI student</p>
-    <p class="soft">I study at Pokhara University and live in Kathmandu, Nepal. I'm learning Python and data science by building things, and I'm open to internships and freelance work.</p>
-    <div class="acts"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
-  </div>
+<nav>
+<div class="container nav-inner">
+
+    <a href="#home" class="logo">NG.</a>
+
+    <div class="nav-links">
+        <a href="#about">ABOUT</a>
+        <a href="#education">EDUCATION</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#achievements">ACHIEVEMENTS</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+
+</div>
+</nav>
+
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+
+<div class="container">
+
+    <div class="social-links">
+    <a href="https://www.instagram.com/nishantgautam004/" target="_blank" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+    </a>
+
+    <a href="https://www.facebook.com/nishantgautam004" target="_blank" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <a href="https://github.com/nishantgtm" target="_blank" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+    </a>
+</div>
+    <div class="hero-content">
+
+    <div class="profile-photo">
+        <img src="profile.png" alt="Nishant Gautam">
+    </div>
+
+    <div class="eyebrow">
+        PERSONAL • ACADEMIC • PROFESSIONAL
+    </div>
+        <div class="gold-line"></div>
+
+        <h1>
+            Nishant<br>
+            <span>Gautam.</span>
+        </h1>
+
+        <p class="hero-description">
+            Student | Aspiring Professional
+
+            <br><br>
+
+            A Data Science student at Pokhara
+            University, Nepal, committed to
+            continuous learning, academic
+            development and exploring
+            opportunities for the future.
+        </p>
+
+        <div class="buttons">
+
+            <a href="#about" class="btn primary">
+                EXPLORE MY PROFILE
+            </a>
+
+            <a href="#contact" class="btn">
+                GET IN TOUCH
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
 </header>
 
-<style>
-#about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 6vw}
-#about p+p{margin-top:18px}
-@media(max-width:640px){#about .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="about" class="band"><div class="wrap">
-  <h2>About me</h2>
-  <div>
-    <p>I'm studying for a Bachelor of Artificial Intelligence and Data Science. I'm interested in data analytics, machine learning and data engineering.</p>
-    <p class="soft">I'm early in my learning, so this site shows what I'm working on now. I'll add to it as my projects grow. I speak English, Nepali and Hindi.</p>
-  </div>
-</div></section>
 
-<style>
-#projects{background:var(--panel)}
-#projects article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px 6vw;padding-block:36px;border-top:1px solid var(--line)}
-#projects h2{margin-bottom:40px}
-#projects h3+p{color:var(--gold);margin-top:8px}
-#projects dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:18px 0 0}
-dt{color:var(--soft)}dd{margin:0}
-.go{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;font-weight:600;color:var(--gold);text-underline-offset:5px}
-@media(max-width:640px){#projects article{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="projects" class="band"><div class="wrap">
-  <h2>Projects</h2>
-  <article>
-    <div><h3>Python for Data Science</h3><p>Ongoing</p></div>
-    <div><p>A public repository where I keep my Python practice and beginner data science exercises as I work through them.</p>
-    <dl><dt>Built with</dt><dd>Python, VS Code and Jupyter Notebook</dd></dl>
-    <a class="go" href="https://github.com/nishantgtm/python-for-data-science">View the repository</a></div>
-  </article>
-  <article>
-    <div><h3>This website</h3><p>Live</p></div>
-    <div><p>My personal site, hosted on GitHub Pages with its own domain.</p>
-    <dl><dt>Built with</dt><dd>HTML and CSS</dd></dl>
-    <a class="go" href="https://github.com/nishantgtm/nishantgtm.github.io">View the source</a></div>
-  </article>
-</div></section>
+<!-- ABOUT -->
 
-<style>
-#education .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:36px 6vw}
-#education h3{margin-bottom:8px}
-#education ul{list-style:none;margin:16px 0 40px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 32px}
-#education li{padding:12px 0;border-bottom:1px solid var(--line)}
-#education ul:last-child{margin-bottom:0}
-@media(max-width:640px){#education .wrap{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section id="education" class="band"><div class="wrap">
-  <h2>Education and skills</h2>
-  <div>
-    <h3>Bachelor of Artificial Intelligence and Data Science</h3>
-    <p class="soft" style="margin-bottom:40px">Pokhara University, Nepal. Currently studying.</p>
-    <h3>Tools I'm learning and using</h3>
-    <ul><li>Python</li><li>Jupyter Notebook</li><li>VS Code</li><li>GitHub</li></ul>
-  </div>
-</div></section>
+<section id="about">
 
-<style>
-#contact{background:var(--gold);color:#0b0a08}
-#contact .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 6vw;align-items:center}
-#contact p{margin:18px 0 28px;font-size:19px}
-#contact .btn{border-color:#0b0a08}#contact .btn:hover,#contact .btn.main{background:#0b0a08;color:var(--ink)}
-#contact a:focus-visible{outline-color:#0b0a08}
-.sign{font:clamp(76px,10vw,132px)/.9 "Herr Von Muellerhoff",cursive;text-align:right;padding:10px 12px 0 0}
-footer{padding-block:28px;color:var(--soft);font-size:15px}
-@media(max-width:640px){#contact .wrap{grid-template-columns:minmax(0,1fr)}.sign{text-align:left}}
-</style>
-<section id="contact" class="band"><div class="wrap">
-  <div>
-    <h2>Let's work together</h2>
-    <p>If you have an internship, a freelance task or a project to learn from, send me a message.</p>
-    <div class="acts">
-      <!-- To show your email, replace YOUR-EMAIL twice below and delete the comment marks around it:
-      <a class="btn main" href="mailto:YOUR-EMAIL">YOUR-EMAIL</a>
-      -->
-      <a class="btn main" href="https://www.instagram.com/nishantgautam004/">Instagram</a>
-      <a class="btn" href="https://www.facebook.com/nishantgautam004">Facebook</a>
-      <a class="btn" href="https://github.com/nishantgtm">GitHub</a>
+<div class="container">
+
+    <div class="section-label">
+        01 / PERSONAL IDENTITY
     </div>
-  </div>
-  <div class="sign" aria-hidden="true">Nishant Gautam</div>
-</div></section>
-<footer><div class="wrap">© 2026 Nishant Gautam. Learning Today. Building Tomorrow.</div></footer>
+
+    <h2 class="section-title">
+        About Me
+    </h2>
+
+    <p class="section-description">
+        I am Nishant Gautam, a student from Nepal
+        currently pursuing a Bachelor in Data
+        Science at Pokhara University.
+
+        <br><br>
+
+        My academic journey represents my
+        commitment to education, continuous
+        improvement and personal development.
+
+        This website serves as my digital
+        portfolio, bringing together my
+        academic background, skills, projects,
+        achievements and professional identity.
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+<div class="container">
+
+    <div class="section-label">
+        02 / ACADEMIC BACKGROUND
+    </div>
+
+    <h2 class="section-title">
+        Education & University
+    </h2>
+
+    <p class="section-description">
+        My academic foundation and educational journey.
+    </p>
+
+    <div class="academic-box">
+
+        <div class="university">
+            Pokhara University
+        </div>
+
+        <h3>
+            Bachelor in Data Science
+        </h3>
+
+        <p>
+            Academic Status: Currently Studying
+        </p>
+
+        <p>
+            Location: Nepal
+        </p>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+
+            <h3>
+                Undergraduate Studies
+            </h3>
+
+            <p>
+                Bachelor in Data Science
+                <br>
+                Pokhara University, Nepal
+                <br>
+                Currently Studying
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<div class="container">
+
+    <div class="section-label">
+        03 / CAPABILITIES
+    </div>
+
+    <h2 class="section-title">
+        Skills & Interests
+    </h2>
+
+    <p class="section-description">
+        Areas of interest and developing capabilities
+        throughout my academic journey.
+    </p>
+
+    <div class="skills">
+<span>Data Science</span>
+<span>Python</span>
+<span>Artificial Intelligence</span>
+<span>Data Analytics</span>
+<span>Analytical Thinking</span>
+<span>Problem Solving</span>
+<span>Communication</span>
+<span>Teamwork</span>
+<span>Continuous Learning</span>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-number">01</div>
+            <h3>Academic Learning</h3>
+            <p>
+                Developing knowledge through
+                university studies and learning.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02</div>
+            <h3>Technology</h3>
+            <p>
+                Exploring technology and its
+                applications in modern society.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">03</div>
+            <h3>Personal Growth</h3>
+            <p>
+                Building knowledge, confidence
+                and professional capabilities.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+    <div class="section-label">
+        04 / WORK & RESEARCH
+    </div>
+
+    <h2 class="section-title">
+        Projects & Research
+    </h2>
+
+    <p class="section-description">
+        A space to showcase academic assignments,
+        personal projects, research and practical
+        experience as they develop.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-number">PROJECT 01</div>
+            <h3>Academic Projects</h3>
+            <p>
+                University assignments and
+                academic projects.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">PROJECT 02</div>
+            <h3>Personal Projects</h3>
+            <p>
+                Independent work and personal
+                learning initiatives.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">PROJECT 03</div>
+            <h3>Research & Exploration</h3>
+            <p>
+                Future research interests
+                and technical exploration.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+
+<section id="experience">
+
+<div class="container">
+
+    <div class="section-label">
+        05 / PROFESSIONAL DEVELOPMENT
+    </div>
+
+    <h2 class="section-title">
+        Experience
+    </h2>
+
+    <p class="section-description">
+        This section will feature professional
+        experience, internships, volunteering
+        and other activities as they become part
+        of my journey.
+    </p>
+
+</div>
+
+</section>
+
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+
+<div class="container">
+
+    <div class="section-label">
+        06 / RECOGNITION
+    </div>
+
+    <h2 class="section-title">
+        Certificates & Achievements
+    </h2>
+
+    <p class="section-description">
+        A dedicated space for academic certificates,
+        professional training, awards and
+        recognitions.
+    </p>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-number">01</div>
+            <h3>Certificates</h3>
+            <p>
+                Professional certificates and
+                training records can be added here.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02</div>
+            <h3>Achievements</h3>
+            <p>
+                Academic and personal achievements
+                can be showcased here.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- PROFESSIONAL PRESENCE -->
+
+<section id="professional">
+
+<div class="container">
+
+    <div class="section-label">
+        07 / DIGITAL PRESENCE
+    </div>
+
+    <h2 class="section-title">
+        Connect With Me
+    </h2>
+
+    <p class="section-description">
+        Explore my professional and technical
+        presence online.
+    </p>
+
+    <a class="social-link"
+       href="https://github.com/nishantgtm"
+       target="_blank"
+       rel="noopener noreferrer">
+       VISIT MY GITHUB PROFILE ↗
+    </a>
+
+    <br>
+
+    <!-- Add LinkedIn URL when available -->
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="container">
+
+    <div class="section-label">
+        08 / CONTACT
+    </div>
+
+    <h2 class="section-title">
+        Let's Connect.
+    </h2>
+
+    <div class="contact-box">
+
+        <p class="section-description">
+            Thank you for visiting my personal
+            academic and professional portfolio.
+
+            <br><br>
+
+            I look forward to connecting,
+            learning and exploring new
+            opportunities.
+        </p>
+
+        <p style="color:#c6a15b;margin-top:25px;">
+            Nishant Gautam
+        </p>
+
+        <p style="color:#aaa49a;font-family:Arial,sans-serif;font-size:13px;">
+            Nepal
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 <span>Nishant Gautam.</span>
+        All Rights Reserved.
+    </p>
+
+    <p style="margin-top:10px;">
+        Academic Identity • Professional Journey
+    </p>
+
+</footer>
+
 </body>
 </html>
